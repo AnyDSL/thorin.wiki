@@ -37,17 +37,14 @@ Consequently, the following types are available:
 * `ps16`
 * `ps32`
 * `ps64`
-
 * `pu8`
 * `pu16`
 * `pu32`
 * `pu64`
-
 * `qs8`
 * `qs16`
 * `qs32`
 * `qs64`
-
 * `qu8`
 * `qu16`
 * `qu32`
@@ -63,7 +60,6 @@ Thorin knows two floating-point types - each of them in a *precise* (`p`) and a 
 
 * `pf32` (`float` in many C implementations)
 * `pf64` (`double` in many C implementations)
-
 * `qf32` (`float` with `-ffast-math` in many C implementations)
 * `qf64` (`double` with `-ffast-math` in many C implementations)
 
