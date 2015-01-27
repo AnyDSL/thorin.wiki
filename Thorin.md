@@ -176,7 +176,7 @@ This is what we see.
 
 ## Primops
 
-Thorin's primops are by design very similar to \"LLVM's instructions\":http://llvm.org/docs/LangRef.html. 
+Thorin's primops are by design very similar to [LLVM's instructions](http://llvm.org/docs/LangRef.html).
 The reason for this is twofold: 
 First, AnyDSL uses LLVM under the hood to generate code. 
 Similar design allows us to simplify our backend. 
