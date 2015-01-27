@@ -2,7 +2,9 @@
 
 ## Definitions
 
-Thorin is an intermediate representation based on continuation-passing style (CPS). For an introduction to CPS please refer to [Wikipedia](http://en.wikipedia.org/wiki/Continuation_passing_style). This article also suggests [further reading](http://en.wikipedia.org/wiki/Continuation_passing_style#References) about CPS.
+Thorin is an intermediate representation based on continuation-passing style (CPS). 
+For an introduction to CPS please refer to [Wikipedia](http://en.wikipedia.org/wiki/Continuation_passing_style). 
+This article also suggests [further reading](http://en.wikipedia.org/wiki/Continuation_passing_style#References) about CPS.
 
 There exist three ways to define values in Thorin, called definitions:
 
