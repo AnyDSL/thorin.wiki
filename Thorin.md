@@ -149,7 +149,7 @@ translates to the following Thorin program:
 
 
 ```
-main(i: qs32, return: fn(qs32)): fn(qs32, fn(qs32))
+main(i: qs32, return: fn(qs32))
     u1 cond = cmp_eq i, qs32 0
     fn() to = select cond, if_then, if_else
     to()
