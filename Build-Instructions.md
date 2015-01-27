@@ -1,4 +1,4 @@
-# Building THORIN
+# Building Thorin
 ## Download and build LLVM 3.3:
 
 ```bash
@@ -29,7 +29,7 @@ LLVM_REQUIRES_RTTI=true
 make install -j4
 ```
 
-## Checkout and build THORIN
+## Checkout and build Thorin
 
 ```bash
 git clone git@public.cdl.uni-saarland.de:anydsl/thorin.git

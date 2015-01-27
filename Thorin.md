@@ -1,10 +1,10 @@
-# THORIN: THe Higher-ORder INtermediate Representation
+# Thorin: THe Higher-ORder INtermediate Representation
 
 ## Definitions
 
-THORIN is an intermediate representation based on continuation-passing style (CPS). For an introduction to CPS please refer to [Wikipedia](http://en.wikipedia.org/wiki/Continuation_passing_style). This article also suggests [further reading](http://en.wikipedia.org/wiki/Continuation_passing_style#References) about CPS.
+Thorin is an intermediate representation based on continuation-passing style (CPS). For an introduction to CPS please refer to [Wikipedia](http://en.wikipedia.org/wiki/Continuation_passing_style). This article also suggests [further reading](http://en.wikipedia.org/wiki/Continuation_passing_style#References) about CPS.
 
-There exist three ways to define values in THORIN, called definitions:
+There exist three ways to define values in Thorin, called definitions:
 
 1. Functions are definitions,
 2. their parameters are definitions and
@@ -22,7 +22,7 @@ Functions are *constant*. Parameters are not *constant*. A primop `op` is called
 
 #### Integer Types
 
-THORIN supports *signed* (`s`) and *unsigned* (`u`) two-complement integer types of the bit widths  8, 16, 32 and 64. Additionally, each type comes in two flavors: Precise (`p`) types using wrap-around arithmetic and so-called quick (`q`) types which will yield `bottom` if an overflow or underflow occurs.
+Thorin supports *signed* (`s`) and *unsigned* (`u`) two-complement integer types of the bit widths  8, 16, 32 and 64. Additionally, each type comes in two flavors: Precise (`p`) types using wrap-around arithmetic and so-called quick (`q`) types which will yield `bottom` if an overflow or underflow occurs.
 Consequently, the following types are available:
 
 * `ps8`
@@ -51,7 +51,7 @@ Additionally, there is a boolean type:
 
 #### Floating-point Types
 
-THORIN knows two floating-point types - each of them in a *precise* (`p`) and a *quick* (`q`) flavor:
+Thorin knows two floating-point types - each of them in a *precise* (`p`) and a *quick* (`q`) flavor:
 
 * `pf32` (`float` in many C implementations)
 * `pf64` (`double` in many C implementations)
@@ -75,20 +75,20 @@ As function never return in CPS, function types do not posses a return type. The
 The type of a stack frame `frame` is created by `enter` or destroyed via `leave`.
 
 #### Memory monad type
-THORIN uses a memory [monad](http://en.wikipedia.org/wiki/Monad*28functional_programming29) to capture changes in memory and side effects. The type of this monad is `mem`.
+Thorin uses a memory [monad](http://en.wikipedia.org/wiki/Monad*28functional_programming29) to capture changes in memory and side effects. The type of this monad is `mem`.
 
 #### Pointer type
 A pointer of type `T` is referred to as `ptr(T)`.
 
 ### Generics
 
-THORIN features [impredicative polymorphism](http://en.wikipedia.org/wiki/Parametric_polymorphism#Impredicative_polymorphism) based on [System F](http://en.wikipedia.org/wiki/System_F). Programmers not familiar with System F can think of function templates in C++ while type checking is performed on the templated version of a function (as opposed to type checking just each template instantiation as in C++).
+Thorin features [impredicative polymorphism](http://en.wikipedia.org/wiki/Parametric_polymorphism#Impredicative_polymorphism) based on [System F](http://en.wikipedia.org/wiki/System_F). Programmers not familiar with System F can think of function templates in C++ while type checking is performed on the templated version of a function (as opposed to type checking just each template instantiation as in C++).
 
-Generic types (or just *generics*) are THORIN's vehicle to express this parametric polymorphism. A generic `generic(f, i)` references its function `f`, which introduces the implicit for-all quantifier, and a number `i` in order to distinguish two or more generics introduces by the same function `f`.
+Generic types (or just *generics*) are Thorin's vehicle to express this parametric polymorphism. A generic `generic(f, i)` references its function `f`, which introduces the implicit for-all quantifier, and a number `i` in order to distinguish two or more generics introduces by the same function `f`.
 
 ## Functions and Parameters
 
-The main ingredient of all THORIN programs are functions. In a classical compiler framework, there exist basic blocks and (usually first-order) functions. In THORIN, both concepts are represented by functions and yet THORIN's functions are more powerful than classic first-order representations: THORIN allows higher-order functions, i.e., you can pass functions as parameters to other functions.
+The main ingredient of all Thorin programs are functions. In a classical compiler framework, there exist basic blocks and (usually first-order) functions. In Thorin, both concepts are represented by functions and yet Thorin's functions are more powerful than classic first-order representations: Thorin allows higher-order functions, i.e., you can pass functions as parameters to other functions.
 
 Each lambda consists of a head and a body:
 
@@ -126,7 +126,7 @@ fn main(i : int) -> int {
 }
 ```
 
-translates to the following THORIN program:
+translates to the following Thorin program:
 
 
 ```
@@ -145,11 +145,11 @@ next(a : u32) : pi(u32)
     return(a)
 ```
 
-As already mentioned, primops are not explicitly scheduled in THORIN. Due to data dependencies of primops, several possible schedules are implied.  In order to make the THORIN output textual representable, AnyDSL decides on a schedule. This means, that a code placement algorithm places all primops into functions. The output we can see at the top is a scheduled version of the actual program representation. For this reason, it looks as if THORIN explicitly knows that `u1 cond = cmp_eq i, u32 0` must be within `main`. But again: This is not true. Only the code placement algorithm decided on a schedule. This is what we see.
+As already mentioned, primops are not explicitly scheduled in Thorin. Due to data dependencies of primops, several possible schedules are implied.  In order to make the Thorin output textual representable, AnyDSL decides on a schedule. This means, that a code placement algorithm places all primops into functions. The output we can see at the top is a scheduled version of the actual program representation. For this reason, it looks as if Thorin explicitly knows that `u1 cond = cmp_eq i, u32 0` must be within `main`. But again: This is not true. Only the code placement algorithm decided on a schedule. This is what we see.
 
 ## Primops
 
-THORIN's primops are by design very similar to \"LLVM's instructions\":http://llvm.org/docs/LangRef.html. The reason for this is twofold: First, AnyDSL uses LLVM under the hood to generate code. Similar design allows us to simplify our backend. Second, LLVM is a well-designed compiler IR. Many thoughts and ideas back LLVM. Hence, it is reasonable to build on top of this design.
+Thorin's primops are by design very similar to \"LLVM's instructions\":http://llvm.org/docs/LangRef.html. The reason for this is twofold: First, AnyDSL uses LLVM under the hood to generate code. Similar design allows us to simplify our backend. Second, LLVM is a well-designed compiler IR. Many thoughts and ideas back LLVM. Hence, it is reasonable to build on top of this design.
 
 ### Literals
 

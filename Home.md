@@ -8,7 +8,7 @@ As creating a front-end for some language is a complex and time-consuming endeav
 ## AnyDSL Documentation
 
 * [Build AnyDSL](build-instructions)
-* [THORIN documentation](thorin)
+* [Thorin documentation](thorin)
 * [Prgramming Guide](programming-guide)
 * [Coding Style](coding-style)
 * [0.4 release notes](release_0_4)

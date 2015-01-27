@@ -1,10 +1,10 @@
 # Programming Guide
 
-This guide describes the most important classes and programming concepts in THORIN. Please make sure to also read about the intermediate representation [THORIN](thorin) itself. This guide assumes that you are already familiar with THORIN.
+This guide describes the most important classes and programming concepts in Thorin. Please make sure to also read about the intermediate representation [Thorin](thorin) itself. This guide assumes that you are already familiar with Thorin.
 
 ## A First Tutorial
 
-Before getting into detail, let us discuss how to manually construct a THORIN representation of the following program:
+Before getting into detail, let us discuss how to manually construct a Thorin representation of the following program:
 
 ```rust
 fn main(i : int) -> int {
@@ -18,21 +18,21 @@ fn main(i : int) -> int {
 }
 ```
 
-As outlined in the [THORIN](thorin) this program is represented in THORIN as follows:
+As outlined in the [Thorin documentation](thorin) this program is represented in Thorin as follows:
 
 ```
-main(i : u32, return : pi(u32)) : pi(u32, pi(u32))
+main(i : u32, return : fn(u32)) : fn(u32, fn(u32))
     u1 cond = cmp_eq i, u32 0
-    pi() to = select cond, if_then, if_else
+    fn() to = select cond, if_then, if_else
     to()
 
-if_then = lambda() : pi()
+if_then = lambda() : fn()
     next(23)
 
-if_else = lambda() : pi()
+if_else = lambda() : fn()
     next(42)
 
-next(a : u32) : pi(u32)
+next(a : u32) : fn(u32)
     return(a)
 ```
 
@@ -42,10 +42,10 @@ Now let us construct this program with the C++ API:
 World world; // serves as container for our program
 
 // create the four functions:
-Lambda* main = world.lambda(world.pi({world.type_u32(), world.pi1(world.type_u32())}));
-Lambda* if_then = world.lambda(); // defaults to pi0
-Lambda* if_else = world.lambda(); // defaults to pi0
-Lambda* next = world.lambda(world.pi({world.type_u32()}));
+auto main = world.lambda(world.fn_type({world.type_u32(), world.fn_type({world.type_u32()})}));
+auto if_then = world.lambda(); // defaults to 'fn()'
+auto if_else = world.lambda(); // defaults to 'fn()'
+auto next = world.lambda(world.fn_type({world.type_u32()}));
 
 // create comparison:
 const Def* cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
@@ -150,7 +150,7 @@ In previous versions, AnyDSL provided a fancy `for_all` macro. As development ha
 
 ## Definitions
 
-As outlined in the [THORIN guide](thorin) there exists three possibilities to define values:
+As outlined in the [Thorin guide](thorin) there exists three possibilities to define values:
 
 1. primops,
 2. lambdas and
