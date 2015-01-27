@@ -67,12 +67,16 @@ Thorin knows two floating-point types - each of them in a *precise* (`p`) and a 
 
 #### Tuple Types
 
-Tuple types called `sigma(...)` come in two flavors: *named* and *unnamed*. Two unnamed sigmas which are syntactically equivalent, are considered equal. However, named sigmas are only equal when their names are equal.
+Two tuple types `(t1, ..., tn)` which are syntactically equivalent, are considered equal.
+
+#### Struct Types
+
+TODO
 
 #### Function Types
 
 As function never return in CPS, function types do not posses a return type. 
-The type `fn(t1, ... tn)` denotes the type of a function taking arguments of types `t1`, …, `tn`.
+The type `fn(t1, ... tn)` denotes the type of a function taking arguments of types `t1`, ..., `tn`.
 
 ### Memory-Related Types
 
@@ -111,13 +115,13 @@ name(param_1 : type_1, ..., param_n : type_n) : pi(type_1, ..., type_n)
 
 ### Function Head
 
-The head is essentially just a parameter list `param_1`, …, `param_n` of type `type_1`, …, `type_n`. 
+The head is essentially just a parameter list `param_1`, ..., `param_n` of type `type_1`, ..., `type_n`. 
 The type of this function is then `fn(type_1, ..., type_n)`.
 
 ### Function Body
 
-The body of a function just consists of an invocation of `target` while passing `arg_1`, …, `arg_m` as arguments. 
-The arguments `arg_1`, …, `arg_n` may be arbitrary definitions.
+The body of a function just consists of an invocation of `target` while passing `arg_1`, ..., `arg_m` as arguments. 
+The arguments `arg_1`, ..., `arg_n` may be arbitrary definitions.
 
 The `target` may either be 
 
