@@ -82,7 +82,8 @@ The type `fn(t1, ... tn)` denotes the type of a function taking arguments of typ
 
 #### Frame type
 
-The type of a stack frame `frame` is created by `enter` or destroyed via `leave`.
+The type of a stack frame `frame` is created by `enter` or destroyed by escaping a function.
+<!--TODO: say what this means-->
 
 #### Memory monad type
 
@@ -109,7 +110,7 @@ Thorin allows higher-order functions, i.e., you can pass functions as parameters
 Each lambda consists of a head and a body:
 
 ```
-name(param_1 : type_1, ..., param_n : type_n) : pi(type_1, ..., type_n)
+name(param_1: type_1, ..., param_n: type_n): pi(type_1, ..., type_n)
     target(arg_1, ..., arg_m)
 ```
 
@@ -132,8 +133,8 @@ The `target` may either be
 The latter construct allows to create branches. For example, the following Impala program
 
 ```rust
-fn main(i : int) -> int {
-    a : int;
+fn main(i: int) -> int {
+    a: int;
     if (i == 0)
         a = 23;
     else
@@ -147,18 +148,18 @@ translates to the following Thorin program:
 
 
 ```
-main(i : u32, return : fn(u32)) : fn(u32, fn(u32))
-    u1 cond = cmp_eq i, u32 0
+main(i: qs32, return: fn(qs32)): fn(qs32, fn(qs32))
+    u1 cond = cmp_eq i, qs32 0
     fn() to = select cond, if_then, if_else
     to()
 
-if_then = lambda() : fn()
+if_then()
     next(23)
 
-if_else = lambda() : fn()
+if_else()
     next(42)
 
-next(a : u32) : fn(u32)
+next(a: qs32)
     return(a)
 ```
 
@@ -167,7 +168,7 @@ Due to data dependencies of primops, several possible schedules are implied.
 In order to make the Thorin output textual representable, AnyDSL decides on a schedule. 
 This means, that a code placement algorithm places all primops into functions. 
 The output we can see at the top is a scheduled version of the actual program representation. 
-For this reason, it looks as if Thorin explicitly knows that `u1 cond = cmp_eq i, u32 0` must be within `main`. 
+For this reason, it looks as if Thorin explicitly knows that `u1 cond = cmp_eq i, qs32 0` must be within `main`. 
 But again: This is not true. 
 Only the code placement algorithm decided on a schedule. 
 This is what we see.
@@ -188,7 +189,7 @@ Literals are modelled by nullary primops, i.e., primops taking no further argume
 
 #### PrimLit
 
-Primitive literals exist for all primitive types: `u1`, `u8`, `u16`, `u32`, `u64`, `f32` and `f64`.
+Primitive literals exist for all primitive types.
 
 #### Bottom
 
