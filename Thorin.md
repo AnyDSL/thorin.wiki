@@ -134,13 +134,14 @@ The latter construct allows to create branches. For example, the following Impal
 
 ```rust
 fn main(i: int) -> int {
-    a: int;
-    if (i == 0)
+    let a: int;
+    if (i == 0) {
         a = 23;
-    else
+    } else {
         a = 42;
+    }
 
-    return a;
+    a
 }
 ```
 
