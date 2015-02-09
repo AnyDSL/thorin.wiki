@@ -1,4 +1,8 @@
 # Building Thorin
+
+*These instructions are outdated.
+We will update soon!*
+
 ## Download and build LLVM 3.3:
 
 ```bash
