@@ -3,7 +3,7 @@
 *These instructions are outdated.
 We will update soon!*
 
-## Download and build LLVM 3.3:
+## Download and build LLVM 3.4:
 
 ```bash
 wget http://llvm.org/releases/3.4/llvm-3.4.src.tar.gz
