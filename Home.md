@@ -4,5 +4,5 @@ Welcome to the Thorin Wiki!
 
 * [Build AnyDSL](build-instructions)
 * [Thorin documentation](thorin)
-* [Prgramming Guide](programming-guide)
+* [Programming Guide](programming-guide)
 * [Coding Style](coding-style)
